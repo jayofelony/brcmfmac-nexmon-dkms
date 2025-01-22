@@ -5,4 +5,6 @@ The Kali RaspberryPi images have for a very long time been stuck on older kernel
 
 This is the [Seemoo Lab Nexmon Project](https://github.com/seemoo-lab/nexmon)'s brcmfmac driver for RaspberryPi Foundation's 6.6 kernel taken from commit ef25ce36700a and then lightly modified (Makefile edited, dkms.conf added and a small patch to common.c to add a MODULE_VERSION otherwise dkms will refuse to install the driver.)
 
+NOTE: This is ONLY the driver, and you do still need the custom firmware which is NOT part of this package.
+
 --
