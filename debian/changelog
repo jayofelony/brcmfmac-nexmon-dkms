@@ -1,0 +1,5 @@
+brcmfmac-nexmon-dkms (6.6) kali-dev; urgency=medium
+
+  * Initial release of brcmfmac-nexmon as a package
+
+ -- Steev Klimaszewski <steev@kali.org>  Wed, 22 Jan 2025 15:10:53 -0600
