@@ -6,6 +6,7 @@
 #include <linux/types.h>
 #include <linux/atomic.h>
 #include <linux/kernel.h>
+#include <linux/version.h>
 #include <linux/kthread.h>
 #include <linux/printk.h>
 #include <linux/pci_ids.h>
@@ -23,7 +24,11 @@
 #include <linux/bcma/bcma.h>
 #include <linux/debugfs.h>
 #include <linux/vmalloc.h>
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
 #include <asm/unaligned.h>
+#else
+#include <linux/unaligned.h>
+#endif
 #include <defs.h>
 #include <brcmu_wifi.h>
 #include <brcmu_utils.h>

@@ -11,6 +11,7 @@
 #include <linux/types.h>
 #include <linux/netdevice.h>
 #include <linux/etherdevice.h>
+#include <linux/version.h>
 
 #include <brcmu_utils.h>
 #include <brcmu_wifi.h>
@@ -536,8 +537,12 @@ static int brcmf_msgbuf_hdrpull(struct brcmf_pub *drvr, bool do_fws,
 	return -ENODEV;
 }
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
 static void brcmf_msgbuf_rxreorder(struct brcmf_if *ifp, struct sk_buff *skb,
 				   bool inirq)
+#else
+static void brcmf_msgbuf_rxreorder(struct brcmf_if *ifp, struct sk_buff *skb)
+#endif
 {
 }
 
@@ -1191,7 +1196,11 @@ brcmf_msgbuf_process_rx_complete(struct brcmf_msgbuf *msgbuf, void *buf)
 	}
 
 	skb->protocol = eth_type_trans(skb, ifp->ndev);
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
 	brcmf_netif_rx(ifp, skb, false);
+#else
+	brcmf_netif_rx(ifp, skb);
+#endif
 }
 
 static void brcmf_msgbuf_process_gen_status(struct brcmf_msgbuf *msgbuf,
