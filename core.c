@@ -1272,7 +1272,7 @@ static ssize_t bus_reset_write(struct file *file, const char __user *user_buf,
 
 static const struct file_operations bus_reset_fops = {
 	.open	= simple_open,
-#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 	.llseek	= no_llseek,
 #else
 	.llseek	= noop_llseek,

@@ -3049,7 +3049,7 @@ static s32 brcmf_inform_single_bss(struct brcmf_cfg80211_info *cfg,
 
 	freq = ieee80211_channel_to_frequency(channel, band);
 	bss_data.chan = ieee80211_get_channel(wiphy, freq);
-#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 	bss_data.scan_width = NL80211_BSS_CHAN_WIDTH_20;
 #endif
 	bss_data.boottime_ns = ktime_to_ns(ktime_get_boottime());
@@ -5060,7 +5060,7 @@ static int brcmf_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
 
 static s32
 brcmf_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *ndev,
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,11,2)
 			     struct cfg80211_ap_update *info)
 #else
 			     struct cfg80211_beacon_data *info)
@@ -5071,7 +5071,7 @@ brcmf_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *ndev,
 
 	brcmf_dbg(TRACE, "Enter\n");
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,11,2)
 	err = brcmf_config_ap_mgmt_ie(ifp->vif, &info->beacon);
 #else
 	err = brcmf_config_ap_mgmt_ie(ifp->vif, info);

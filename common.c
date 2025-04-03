@@ -489,7 +489,7 @@ static int __init brcmf_common_pd_probe(struct platform_device *pdev)
 	return 0;
 }
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 static int brcmf_common_pd_remove(struct platform_device *pdev)
 #else
 static void brcmf_common_pd_remove(struct platform_device *pdev)
@@ -500,7 +500,7 @@ static void brcmf_common_pd_remove(struct platform_device *pdev)
 	if (brcmfmac_pdata->power_off)
 		brcmfmac_pdata->power_off();
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 	return 0;
 #endif
 }

@@ -1577,7 +1577,7 @@ static int brcmf_usb_reset_device(struct device *dev, void *notused)
 
 void brcmf_usb_exit(void)
 {
-#if LINUX_VERSION_CODE < KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 	struct device_driver *drv = &brcmf_usbdrvr.drvwrap.driver;
 #else
 	struct device_driver *drv = &brcmf_usbdrvr.driver;

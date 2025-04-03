@@ -9,7 +9,7 @@
 #include <linux/platform_device.h>
 #include <linux/platform_data/brcmfmac.h>
 #include "fwil_types.h"
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,12,0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,11,2)
 #define strlcpy(dest,src,len) strscpy(dest,src,len)
 #endif
 
