@@ -765,8 +765,13 @@ static struct wireless_dev *brcmf_cfg80211_add_iface(struct wiphy *wiphy,
 }
 
 #ifdef NEXMON_MON_IF
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,13,0)
 static s32
 brcmf_cfg80211_nexmon_set_channel(struct wiphy *wiphy,struct cfg80211_chan_def *chandef) {
+#else
+static int
+brcmf_cfg80211_nexmon_set_channel(struct wiphy *wiphy, struct net_device *, struct cfg80211_chan_def *chandef) {
+#endif
 	struct brcmf_cfg80211_info *cfg = wiphy_to_cfg(wiphy);
 	struct brcmf_if *ifp = netdev_priv(cfg_to_ndev(cfg));
 	s32 err = 0;
