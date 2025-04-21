@@ -34,7 +34,7 @@ endif
 ccflags-y += \
 	-I $(src) \
 	-I $(src)/include \
-	#-DDEBUG
+	-DDEBUG
 
 obj-$(CONFIG_BRCMFMAC) += brcmfmac.o
 brcmfmac-objs += \
