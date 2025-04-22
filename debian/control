@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Kali Developers <devel@kali.org>
 Uploaders: Steev Klimaszewski <steev@kali.org>
 Build-Depends: debhelper-compat (= 13), dh-sequence-dkms
-Standards-Version: 4.7.0
+Standards-Version: 4.7.2
 Homepage: https://github.com/seemoo-lab/nexmon
 Vcs-Browser: https://gitlab.com/kalilinux/packages/brcmfmac-nexmon-dkms
 Vcs-Git: https://gitlab.com/kalilinux/packages/brcmfmac-nexmon-dkms.git
