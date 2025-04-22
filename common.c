@@ -4,6 +4,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/version.h>
 #include <linux/string.h>
 #include <linux/netdevice.h>
 #include <linux/module.h>
@@ -488,14 +489,20 @@ static int __init brcmf_common_pd_probe(struct platform_device *pdev)
 	return 0;
 }
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 static int brcmf_common_pd_remove(struct platform_device *pdev)
+#else
+static void brcmf_common_pd_remove(struct platform_device *pdev)
+#endif
 {
 	brcmf_dbg(INFO, "Enter\n");
 
 	if (brcmfmac_pdata->power_off)
 		brcmfmac_pdata->power_off();
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,11,2)
 	return 0;
+#endif
 }
 
 static struct platform_driver brcmf_pd = {
