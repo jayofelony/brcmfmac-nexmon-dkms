@@ -1,3 +1,21 @@
+brcmfmac-nexmon-dkms (6.12) kali-dev; urgency=medium
+
+  [ Nurse Jackass ]
+  * compatability with 6.12
+  * Edit Makefile - debug symbols in failure output.  disabling to test
+  * Edit cfg80211.c to be compatible with 6.13
+  * need debug on raspi
+
+  [ Sniffleupagus ]
+  * Change kernel cut off to 6.11.2, per gitlab actions failing
+
+  [ Steev Klimaszewski ]
+  * Bump module version to 6.12
+  * Update standards version to 4.7.2, no changes needed
+  * Prepare for Release
+
+ -- Steev Klimaszewski <steev@kali.org>  Mon, 21 Apr 2025 22:23:29 -0500
+
 brcmfmac-nexmon-dkms (6.6) kali-dev; urgency=medium
 
   * Initial release of brcmfmac-nexmon as a package
