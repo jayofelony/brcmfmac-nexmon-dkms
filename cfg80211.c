@@ -5071,7 +5071,7 @@ brcmf_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *ndev,
 #endif
 {
 	struct brcmf_if *ifp = netdev_priv(ndev);
-	s32 err;
+	s32 err = 0;
 
 	brcmf_dbg(TRACE, "Enter\n");
 
