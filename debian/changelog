@@ -1,3 +1,17 @@
+brcmfmac-nexmon-dkms (6.12.1) kali-dev; urgency=medium
+
+  [ Steev Klimaszewski ]
+  * Remove power save message
+  * Disable CI
+  * brcmfmac: update module version to 6.12.1-nexmon
+
+  [ thau0x01 ]
+  * brcmfmac: initialize err in brcmf_cfg80211_change_beacon
+  * brcmfmac: sdio: add declaration for brcmf_sdio_debugfs_create
+  * brcmfmac: replace strlcpy with strscpy for safer string handling
+
+ -- Steev Klimaszewski <steev@kali.org>  Wed, 02 Jul 2025 17:06:34 -0500
+
 brcmfmac-nexmon-dkms (6.12) kali-dev; urgency=medium
 
   [ Nurse Jackass ]
