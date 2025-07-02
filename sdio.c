@@ -4152,7 +4152,7 @@ int brcmf_sdio_get_fwname(struct device *dev, const char *ext, u8 *fw_name,
 	};
 
 	if (board_specific) {
-		strlcpy(board_ext, ".", BRCMF_FW_NAME_LEN);
+		strscpy(board_ext, ".", BRCMF_FW_NAME_LEN);
 		strlcat(board_ext, sdiodev->settings->board_type,
 			BRCMF_FW_NAME_LEN);
 		strlcat(board_ext, ext, BRCMF_FW_NAME_LEN);
