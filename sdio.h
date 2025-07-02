@@ -378,5 +378,6 @@ void brcmf_sdio_wd_timer(struct brcmf_sdio *bus, bool active);
 void brcmf_sdio_wowl_config(struct device *dev, bool enabled);
 int brcmf_sdio_sleep(struct brcmf_sdio *bus, bool sleep);
 void brcmf_sdio_trigger_dpc(struct brcmf_sdio *bus);
+void brcmf_sdio_debugfs_create(struct device *dev);
 
 #endif /* BRCMFMAC_SDIO_H */
