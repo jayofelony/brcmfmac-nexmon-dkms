@@ -10,7 +10,7 @@ brcmfmac-nexmon-dkms (6.12.1) kali-dev; urgency=medium
   * brcmfmac: sdio: add declaration for brcmf_sdio_debugfs_create
   * brcmfmac: replace strlcpy with strscpy for safer string handling
 
- -- Steev Klimaszewski <steev@kali.org>  Wed, 02 Jul 2025 17:06:34 -0500
+ -- Steev Klimaszewski <steev@kali.org>  Fri, 11 Jul 2025 11:59:43 -0500
 
 brcmfmac-nexmon-dkms (6.12) kali-dev; urgency=medium
 
