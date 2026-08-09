@@ -10,8 +10,23 @@
 #ifndef BRCMFMAC_CORE_H
 #define BRCMFMAC_CORE_H
 
+#include <linux/version.h>
+#include <linux/timer.h>
 #include <net/cfg80211.h>
 #include "fweh.h"
+
+/* timer_container_of()/timer_delete_sync() replaced from_timer()/
+ * del_timer_sync() in newer kernels; provide the old names on kernels
+ * that predate the rename so callers can just use the new names.
+ */
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,16,0)
+#define timer_container_of(var, callback_timer, timer_fieldname) \
+	from_timer(var, callback_timer, timer_fieldname)
+#endif
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6,15,0)
+#define timer_delete_sync(timer) del_timer_sync(timer)
+#endif
 
 #define TOE_TX_CSUM_OL		0x00000001
 #define TOE_RX_CSUM_OL		0x00000002
