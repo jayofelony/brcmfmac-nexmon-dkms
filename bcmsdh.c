@@ -15,9 +15,16 @@
 #include <linux/mmc/sdio.h>
 #include <linux/mmc/core.h>
 #include <linux/mmc/sdio_func.h>
+#include <linux/mmc/sdio_ids.h>
 #include <linux/mmc/card.h>
 #include <linux/mmc/host.h>
 #include <linux/pm_runtime.h>
+
+/* Kernel 6.18 dropped the CYPRESS_ prefix from this device ID (same
+ * value, 0xaae8) since the chip moved out of the Cypress vendor block. */
+#ifndef SDIO_DEVICE_ID_BROADCOM_CYPRESS_43752
+#define SDIO_DEVICE_ID_BROADCOM_CYPRESS_43752 SDIO_DEVICE_ID_BROADCOM_43752
+#endif
 #include <linux/suspend.h>
 #include <linux/errno.h>
 #include <linux/module.h>
