@@ -1,3 +1,12 @@
+brcmfmac-nexmon-dkms (6.12.2+ndevfix3) kali-dev; urgency=medium
+
+  * pwnagotchi test build: fix SDIO_DEVICE_ID_BROADCOM_CYPRESS_43752
+    build failure on kernel 6.18+ (renamed to
+    SDIO_DEVICE_ID_BROADCOM_43752 upstream, same value). Not an
+    official Kali or nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sun, 09 Aug 2026 16:20:26 +0200
+
 brcmfmac-nexmon-dkms (6.12.2+ndevfix2) kali-dev; urgency=medium
 
   * pwnagotchi test build: add compat shims for kernels >= 6.14/6.15/
