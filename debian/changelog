@@ -1,3 +1,14 @@
+brcmfmac-nexmon-dkms (6.12.2+ndevfix2) kali-dev; urgency=medium
+
+  * pwnagotchi test build: add compat shims for kernels >= 6.14/6.15/
+    6.16/6.17 (timer_delete_sync/timer_container_of rename, and
+    radio_idx/link_id params added to set_wiphy_params/set_tx_power/
+    get_tx_power) so the module actually builds on current Raspberry
+    Pi kernels (e.g. 6.18.39+rpt-rpi-2712). Not an official Kali or
+    nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sun, 09 Aug 2026 16:07:12 +0200
+
 brcmfmac-nexmon-dkms (6.12.2+ndevfix1) kali-dev; urgency=medium
 
   * pwnagotchi test build: fix ndev_global dangling pointer use-after-free
