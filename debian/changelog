@@ -1,3 +1,11 @@
+brcmfmac-nexmon-dkms (6.12.2+ndevfix1) kali-dev; urgency=medium
+
+  * pwnagotchi test build: fix ndev_global dangling pointer use-after-free
+    in nexmon_nl_ioctl_handler()/brcmf_detach()/brcmf_del_if() (nexmon
+    issue seemoo-lab/nexmon#677). Not an official Kali or nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sun, 09 Aug 2026 13:32:09 +0200
+
 brcmfmac-nexmon-dkms (6.12.2) kali-dev; urgency=medium
 
   * Add recommends on firmware-nexmon

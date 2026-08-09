@@ -103,7 +103,9 @@ nexmon_nl_ioctl_handler(struct sk_buff *skb)
 {
     struct nlmsghdr *nlh = (struct nlmsghdr *) skb->data;
     struct nexudp_ioctl_header *frame = (struct nexudp_ioctl_header *) nlmsg_data(nlh);
-    struct brcmf_if *ifp = netdev_priv(ndev_global);
+    /* Local snapshot to avoid a TOCTOU race with brcmf_detach() clearing ndev_global */
+    struct net_device *ndev = ndev_global;
+    struct brcmf_if *ifp;
     struct sk_buff *skb_out;
     struct nlmsghdr *nlh_tx;
 
@@ -121,8 +123,20 @@ nexmon_nl_ioctl_handler(struct sk_buff *skb)
         return;
     }
 
-     if (ifp == NULL) {
-        brcmf_err("NEXMON: %s: ifp is NULL\n", __FUNCTION__);
+     if (ndev == NULL) {
+        brcmf_err("NEXMON: %s: ndev_global is NULL, bus not ready\n", __FUNCTION__);
+        return;
+    }
+
+    ifp = netdev_priv(ndev);
+
+     if (ifp == NULL || ifp->drvr == NULL) {
+        brcmf_err("NEXMON: %s: ifp or drvr is NULL, interface torn down\n", __FUNCTION__);
+        return;
+    }
+
+     if (ifp->drvr->bus_if->state != BRCMF_BUS_UP) {
+        brcmf_err("NEXMON: %s: bus not UP (state=%d), ignoring ioctl\n", __FUNCTION__, ifp->drvr->bus_if->state);
         return;
     }
 
@@ -1024,6 +1038,10 @@ static void brcmf_del_if(struct brcmf_pub *drvr, s32 bsscfgidx,
 			cancel_work_sync(&ifp->multicast_work);
 			cancel_work_sync(&ifp->ndoffload_work);
 		}
+
+		if (ifp->ndev == ndev_global)
+			ndev_global = NULL;
+
 		brcmf_net_detach(ifp->ndev, locked);
 	} else {
 		/* Only p2p device interfaces which get dynamically created
@@ -1516,6 +1534,12 @@ void brcmf_detach(struct device *dev)
 #endif
 
 	brcmf_bus_change_state(bus_if, BRCMF_BUS_DOWN);
+
+	/* Clear the global pointer before removing interfaces so
+	 * nexmon_nl_ioctl_handler() cannot dereference freed memory during
+	 * the teardown/recovery window. */
+	ndev_global = NULL;
+
 	/* make sure primary interface removed last */
 	for (i = BRCMF_MAX_IFS - 1; i > -1; i--) {
 		if (drvr->iflist[i])
