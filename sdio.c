@@ -18,6 +18,7 @@
 #include <linux/mmc/sdio_func.h>
 #include <linux/mmc/card.h>
 #include <linux/mmc/core.h>
+#include <linux/delay.h>
 
 /* Kernel 6.18 dropped the CYPRESS_ prefix from this device ID (same
  * value, 0xaae8) since the chip moved out of the Cypress vendor block. */
@@ -4176,10 +4177,24 @@ int brcmf_sdio_get_fwname(struct device *dev, const char *ext, u8 *fw_name,
 	return 0;
 }
 
+/* A card that just crashed the dongle firmware is often not ready to
+ * re-enumerate on the very first mmc_hw_reset() call (seen in the wild as
+ * "bad CIS tuple" / "error -22 whilst initialising SDIO card" / "Failed to
+ * initialize a non-removable card" right after the reset). The MMC core
+ * only redrives this SDIO driver's .probe() if the reset actually finds a
+ * card, so a single failed attempt here previously left the bus down
+ * forever with no wlan0/wlan0mon and nothing left to retry it. Retry a
+ * few times with a short settle delay before giving up.
+ */
+#define BRCMF_SDIO_RESET_RETRIES	5
+#define BRCMF_SDIO_RESET_RETRY_DELAY_MS	500
+
 static int brcmf_sdio_bus_reset(struct device *dev)
 {
 	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
 	struct brcmf_sdio_dev *sdiodev = bus_if->bus_priv.sdio;
+	int ret;
+	int i;
 
 	brcmf_dbg(SDIO, "Enter\n");
 
@@ -4188,13 +4203,26 @@ static int brcmf_sdio_bus_reset(struct device *dev)
 
 	brcmf_sdiod_remove(sdiodev);
 
-	/* reset the adapter */
+	/* reset the adapter, retrying since the card may not be ready to
+	 * re-enumerate immediately after a firmware crash
+	 */
 	sdio_claim_host(sdiodev->func1);
-	mmc_hw_reset(sdiodev->func1->card);
+	for (i = 0; i < BRCMF_SDIO_RESET_RETRIES; i++) {
+		ret = mmc_hw_reset(sdiodev->func1->card);
+		if (!ret)
+			break;
+		brcmf_err("mmc_hw_reset attempt %d/%d failed: %d\n",
+			  i + 1, BRCMF_SDIO_RESET_RETRIES, ret);
+		msleep(BRCMF_SDIO_RESET_RETRY_DELAY_MS);
+	}
 	sdio_release_host(sdiodev->func1);
 
+	if (ret)
+		brcmf_err("giving up on SDIO card reset after %d attempts, bus stays down\n",
+			  BRCMF_SDIO_RESET_RETRIES);
+
 	brcmf_bus_change_state(sdiodev->bus_if, BRCMF_BUS_DOWN);
-	return 0;
+	return ret;
 }
 
 static const struct brcmf_bus_ops brcmf_sdio_bus_ops = {

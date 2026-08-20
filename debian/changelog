@@ -1,3 +1,14 @@
+brcmfmac-nexmon-dkms (6.12.2+ndevfix4) kali-dev; urgency=medium
+
+  * pwnagotchi test build: retry mmc_hw_reset() in brcmf_sdio_bus_reset()
+    up to 5 times (500ms apart) instead of a single unchecked attempt, so
+    the SDIO card gets a fair chance to re-enumerate after a firmware
+    crash instead of leaving the bus permanently down with no
+    wlan0/wlan0mon and nothing left to retry it. Not an official Kali or
+    nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Thu, 20 Aug 2026 09:00:00 +0200
+
 brcmfmac-nexmon-dkms (6.12.2+ndevfix3) kali-dev; urgency=medium
 
   * pwnagotchi test build: fix SDIO_DEVICE_ID_BROADCOM_CYPRESS_43752
