@@ -1,3 +1,14 @@
+brcmfmac-nexmon-dkms (6.12.2+ndevfix5) kali-dev; urgency=medium
+
+  * pwnagotchi test build: retry brcmf_cfg80211_nexmon_set_channel()'s
+    chanspec iovar up to 3 times on transient failure (e.g. -110/
+    ETIMEDOUT under TX load) and propagate the real error code instead
+    of always returning 0. Previously a timed-out channel hop was
+    reported as success, silently leaving bettercap on the old channel
+    with no visible error. Not an official Kali or nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Thu, 20 Aug 2026 09:45:00 +0200
+
 brcmfmac-nexmon-dkms (6.12.2+ndevfix4) kali-dev; urgency=medium
 
   * pwnagotchi test build: retry mmc_hw_reset() in brcmf_sdio_bus_reset()

@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/vmalloc.h>
 #include <linux/ctype.h>
+#include <linux/delay.h>
 #include <net/cfg80211.h>
 #include <net/netlink.h>
 #include <uapi/linux/if_arp.h>
@@ -776,14 +777,27 @@ brcmf_cfg80211_nexmon_set_channel(struct wiphy *wiphy, struct net_device *, stru
 	struct brcmf_if *ifp = netdev_priv(cfg_to_ndev(cfg));
 	s32 err = 0;
 	u16 chanspec;
+	int i;
 
 	//brcmf_err("DEBUG NexMon: brcmf_cfg80211_nexmon_set_channel() called!\n");
 	chanspec = chandef_to_chanspec(&cfg->d11inf, chandef);
-	err = brcmf_fil_iovar_int_set(ifp, "chanspec", chanspec);
-	if (err < 0) {
-		brcmf_err("Set Channel failed: chspec=%d, %d\n", chanspec, err);
+	/* The chanspec iovar can time out (-110/ETIMEDOUT) transiently when
+	 * the firmware is busy (e.g. under heavy TX load), and previously
+	 * this always returned 0 regardless of the actual outcome - callers
+	 * like bettercap's channel hopper had no way to know a hop silently
+	 * failed and the radio stayed on the old channel. Retry a few times
+	 * and propagate the real result.
+	 */
+	for (i = 0; i < 3; i++) {
+		err = brcmf_fil_iovar_int_set(ifp, "chanspec", chanspec);
+		if (!err)
+			break;
+		brcmf_err("Set Channel failed: chspec=%d, %d (attempt %d/3)\n",
+			  chanspec, err, i + 1);
+		if (i < 2)
+			msleep(20);
 	}
-	return 0;
+	return err;
 }
 #endif
 
