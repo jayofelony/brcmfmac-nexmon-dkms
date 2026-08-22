@@ -1,3 +1,25 @@
+brcmfmac-nexmon-dkms (6.18.39+ndevfix1) kali-dev; urgency=medium
+
+  * Realign package/module version with the kernel this is actually built
+    and tested against (6.18.39+rpt-rpi-v8) - the 6.12.2 base was several
+    kernel releases behind and no longer reflected reality. ndevfix count
+    resets under the new base, same as the 6.12.1 -> 6.12.2 rebase did.
+  * pwnagotchi test build: reject an out-of-band channel/chanspec in
+    brcmf_cfg80211_nexmon_set_channel() before it reaches the firmware,
+    instead of encoding whatever band it's handed (chandef_to_chanspec()
+    supports both 2G and 5G encoding unconditionally) and sending it
+    straight to the chanspec iovar. Checks the requested channel's band
+    against wiphy->bands[], so it's a no-op on chips that do support that
+    band and only rejects channels this specific chip never advertised.
+    Prompted by a userspace bug (nearby AP beaconing a fabricated channel
+    40 on a 2.4GHz-only unit) that repeatedly drove a bogus channel-set
+    into this path shortly before a brcmfmac wedge; the userspace side is
+    fixed too, this is defense in depth for any other caller that could
+    reach this function with bad channel data. Not an official Kali or
+    nexmon release.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sat, 22 Aug 2026 01:20:00 +0200
+
 brcmfmac-nexmon-dkms (6.12.2+ndevfix5) kali-dev; urgency=medium
 
   * pwnagotchi test build: retry brcmf_cfg80211_nexmon_set_channel()'s
