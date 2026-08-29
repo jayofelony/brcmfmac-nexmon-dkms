@@ -1,3 +1,20 @@
+brcmfmac-nexmon-dkms (6.18.39.2) kali-dev; urgency=medium
+
+  * Switch to an all-numeric version scheme: the previous +ndevfix<N> suffix
+    forced every consumer to URL-encode the '+' when fetching release assets
+    (%2B) and made version comparison depend on Debian's non-digit ordering
+    rules. 6.18.39+ndevfix1 sorts strictly below 6.18.39.2, so the upgrade
+    path from existing installs is preserved.
+  * Driver source is now synced from the nexmon repo at build time rather
+    than maintained here in parallel - the two copies had diverged, with the
+    root-cause work (monitor-mode promiscuous fix) landing only in nexmon.
+  * Drop the mmc_hw_reset() retry loop in brcmf_sdio_bus_reset(). Retrying a
+    hardware reset five times turned SDIO-wedge recovery into a Pi boot loop;
+    recovery from a wedged backplane is a full reboot driven from userspace,
+    so the driver reports the failure and lets that policy run.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sat, 29 Aug 2026 09:00:00 +0200
+
 brcmfmac-nexmon-dkms (6.18.39+ndevfix1) kali-dev; urgency=medium
 
   * Realign package/module version with the kernel this is actually built
