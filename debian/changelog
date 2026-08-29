@@ -1,3 +1,25 @@
+brcmfmac-nexmon-dkms (6.18.39.3) kali-dev; urgency=medium
+
+  * Actually import the driver source from jayofelony/nexmon
+    (patches/driver/brcmfmac_6.18.y-nexmon). 6.18.39.2 claimed to do this but
+    only touched debian/changelog: the sync was a build-time copy that was
+    reverted afterwards, so anyone cloning this repository and building it
+    directly still got the pre-sync driver. The sources are committed here
+    now, and nexmon remains upstream for them.
+  * Consequently this repository now really does carry:
+    - brcmf_cfg80211_nexmon_set_channel(): propagate the chanspec iovar
+      result instead of returning 0 unconditionally, with no retry loop
+      (-ETIMEDOUT already costs 2500ms plus a checkdied dump per attempt;
+      every other error it can return is deterministic).
+    - brcmf_sdio_bus_reset(): a single mmc_hw_reset() attempt. The previous
+      five-attempt retry turned SDIO-wedge recovery into a Pi boot loop;
+      recovery is a full reboot driven from userspace.
+    - brcmf_net_attach()/monitor open: set BRCMF_C_SET_PROMISC, without which
+      the D11 MAC silently drops traffic not addressed to our own BSS - i.e.
+      monitor mode captures nothing useful.
+
+ -- Jeroen Oudshoorn <oudshoorn.jeroen@gmail.com>  Sat, 29 Aug 2026 10:30:00 +0200
+
 brcmfmac-nexmon-dkms (6.18.39.2) kali-dev; urgency=medium
 
   * Switch to an all-numeric version scheme: the previous +ndevfix<N> suffix
@@ -5,9 +27,9 @@ brcmfmac-nexmon-dkms (6.18.39.2) kali-dev; urgency=medium
     (%2B) and made version comparison depend on Debian's non-digit ordering
     rules. 6.18.39+ndevfix1 sorts strictly below 6.18.39.2, so the upgrade
     path from existing installs is preserved.
-  * Driver source is now synced from the nexmon repo at build time rather
-    than maintained here in parallel - the two copies had diverged, with the
-    root-cause work (monitor-mode promiscuous fix) landing only in nexmon.
+  * Declare jayofelony/nexmon canonical for driver source. (The actual
+    source sync landed in 6.18.39.3 - this entry described a build-time
+    overlay that never reached the repository.)
   * Drop the mmc_hw_reset() retry loop in brcmf_sdio_bus_reset(). Retrying a
     hardware reset five times turned SDIO-wedge recovery into a Pi boot loop;
     recovery from a wedged backplane is a full reboot driven from userspace,
